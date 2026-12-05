@@ -31,12 +31,12 @@ from pygit.objects import ObjectStore
 store = ObjectStore(".pygit/objects")
 
 # Store an object (returns the hash).
-blob_hash = store.write_object("Hello, world!")
-# "943a702d06f34599aee1f8da8ef9f7296031d699"
+blob_hash = store.write_object("blob", b"Hello, world!")
+# "5dd01c177f5d7d1be5346a5bc18a569a7410c2ef"
 
 # Read it back.
-content = store.read_object(blob_hash)
-# "Hello, world!"
+content = store.read_object(blob_hash, "blob")
+# b"Hello, world!"
 ```
 
 ## What We Test
