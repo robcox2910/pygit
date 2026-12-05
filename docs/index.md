@@ -97,5 +97,9 @@ Or get the whole series at once with `pip install fromscratch-pystack`. To read 
 
 ## Let's Start!
 
-Head to [Hashing](concepts/hashing.md) to learn how Git creates
+Want to build one yourself first? The
+[step-by-step tutorial](tutorial.md) has you write a tiny Git that makes
+commits and walks its history, in about 85 lines of plain Python.
+
+Or head to [Hashing](concepts/hashing.md) to learn how Git creates
 fingerprints for your files.

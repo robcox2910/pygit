@@ -50,6 +50,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - "Tutorial: Build Your Own": tutorial.md
   - Blobs: concepts/blobs.md
   - Branches: concepts/branches.md
   - Commits: concepts/commits.md
