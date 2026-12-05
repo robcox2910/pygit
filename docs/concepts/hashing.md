@@ -1,3 +1,8 @@
+---
+title: "Hashing: fingerprints for files"
+description: "How Git gives every file a SHA-1 fingerprint worked out from its content, and why the same content always gets the same fingerprint."
+---
+
 # Hashing
 
 ## Fingerprints for Files
@@ -85,7 +90,7 @@ This keeps any single folder from getting too crowded.
 - The hash is a 40-character hex string.
 - Content can be stored and retrieved by hash.
 
-## Next Up
+## What's Next
 
 Now that we can fingerprint content, let's store actual files.
 Head to [Blobs](blobs.md).

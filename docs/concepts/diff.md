@@ -1,3 +1,8 @@
+---
+title: "Diff: spotting the differences"
+description: "How a diff compares two versions of a text line by line and marks the lines that were added or removed."
+---
+
 # Diff
 
 ## Spot the Difference
@@ -67,7 +72,7 @@ print(format_diff(changes))
 - Unchanged lines show with a two-space prefix.
 - Identical files produce a diff where every line is unchanged.
 
-## Next Up
+## What's Next
 
 You've learned all the core concepts. The last piece is **branches**
 -- parallel timelines for your project. Head to [Branches](branches.md).

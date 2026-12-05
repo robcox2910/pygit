@@ -49,10 +49,10 @@ def build_tree(entries: list[TreeEntry]) -> tuple[str, str]:
 
 
 def parse_tree(content: str) -> list[TreeEntry]:
-    """Deserialize a tree from its stored content.
+    """Deserialise a tree from its stored content.
 
     Args:
-        content: The JSON-serialized tree content.
+        content: The JSON-serialised tree content.
 
     Returns:
         A list of TreeEntry objects.

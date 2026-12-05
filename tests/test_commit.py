@@ -14,7 +14,7 @@ class TestCreateCommit:
     """Verify that create_commit produces valid commit objects."""
 
     def test_returns_hash_and_content(self) -> None:
-        """Return a tuple of (hash, serialized content)."""
+        """Return a tuple of (hash, serialised content)."""
         commit_hash, content = create_commit(
             tree_hash=TREE_HASH_A,
             parent_hash=None,
@@ -27,7 +27,7 @@ class TestCreateCommit:
         assert len(content) > 0
 
     def test_content_contains_tree_hash(self) -> None:
-        """Include the tree hash in the serialized content."""
+        """Include the tree hash in the serialised content."""
         _commit_hash, content = create_commit(
             tree_hash=TREE_HASH_A,
             parent_hash=None,
@@ -36,7 +36,7 @@ class TestCreateCommit:
         assert TREE_HASH_A in content
 
     def test_content_contains_message(self) -> None:
-        """Include the commit message in the serialized content."""
+        """Include the commit message in the serialised content."""
         _commit_hash, content = create_commit(
             tree_hash=TREE_HASH_A,
             parent_hash=None,
@@ -49,7 +49,7 @@ class TestParseCommit:
     """Verify that parse_commit round-trips with create_commit."""
 
     def test_round_trip(self) -> None:
-        """Deserialize a commit and recover all fields."""
+        """Deserialise a commit and recover all fields."""
         _commit_hash, content = create_commit(
             tree_hash=TREE_HASH_A,
             parent_hash=None,
@@ -63,7 +63,7 @@ class TestParseCommit:
         assert commit.author == AUTHOR_NAME
 
     def test_round_trip_with_parent(self) -> None:
-        """Preserve the parent hash through serialization."""
+        """Preserve the parent hash through serialisation."""
         _commit_hash, content = create_commit(
             tree_hash=TREE_HASH_A,
             parent_hash=PARENT_HASH,

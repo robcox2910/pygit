@@ -1,3 +1,8 @@
+---
+title: "Property testing PyGit"
+description: "How PyGit checks its rules with Hypothesis: properties of the object store, a model of the repository to compare against, and a bug the tests found."
+---
+
 # Property Testing (Every Photo Filed by Its Fingerprint)
 
 ## The Album Inspector

@@ -3,9 +3,7 @@ title: "Build your own Git in Python: how version control works"
 description: "How Git works inside, built from scratch in Python: content hashing, blobs, trees, commits, branches, staging and diffs, explained simply."
 ---
 
-# PyGit: Build your own Git in Python
-
-## The Time Machine for Your Code
+# PyGit: Build Your Own Git in Python
 
 Imagine you're writing a story. You finish Chapter 3 and it's great.
 Then you rewrite Chapter 3 and... it's terrible. You wish you could
@@ -14,6 +12,44 @@ go back to the old version. But you saved over it. It's gone.
 **Version control** is a time machine that prevents this. Every time
 you save a snapshot (called a **commit**), it remembers exactly what
 every file looked like at that moment. You can always go back.
+
+## What You'll Learn
+
+- How a hash gives every file a fingerprint worked out from its content.
+- How Git stores each file's content once, as a blob, and lists folders as trees.
+- How commits link together into a timeline you can walk backwards.
+- How a staging area lets you choose what goes into the next commit.
+- How a diff spots the lines that changed between two versions.
+- How a branch is just a small file holding a commit's fingerprint.
+
+## Where to Start
+
+1. Build one yourself first: the [step-by-step tutorial](tutorial.md)
+   has you write a tiny Git that makes commits and walks its history, in
+   about 85 lines of plain Python.
+2. Then read [Hashing](concepts/hashing.md) to learn how Git creates
+   fingerprints for your files.
+3. After that, follow the menu in order. Each page builds on the one
+   before.
+
+## Install
+
+You need Python 3.14 or newer. Install PyGit with pip, Python's tool for
+installing packages, which comes with Python:
+
+```bash
+pip install fromscratch-pygit
+```
+
+Then try it from Python (`from pygit.repository import Repository`) or
+from the terminal with the `pygit` command (`pygit --help` lists what it
+can do).
+
+Or get the whole series at once with `pip install fromscratch-pystack`.
+To read the code or run the tests, clone it from
+[GitHub](https://github.com/robcox2910/pygit) and install
+[uv](https://docs.astral.sh/uv/getting-started/installation/), then run
+`uv sync --all-extras` and `uv run pytest`.
 
 ## Why Git?
 
@@ -89,24 +125,4 @@ Read these pages in this order. Each one builds on the one before.
 | **Diff** | [Diff](concepts/diff.md) | Spot the differences between versions |
 | **Branches** | [Branches](concepts/branches.md) | Parallel timelines for your project |
 
-## Install
-
-```bash
-pip install fromscratch-pygit
-```
-
-You need Python 3.14 or newer installed first. `pip` is Python's tool for installing
-packages, and it comes with Python. Then try it from Python
-(`from pygit.repository import Repository`) or from the terminal with
-the `pygit` command (`pygit --help` lists what it can do).
-
-Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pygit).
-
-## Let's Start!
-
-Want to build one yourself first? The
-[step-by-step tutorial](tutorial.md) has you write a tiny Git that makes
-commits and walks its history, in about 85 lines of plain Python.
-
-Or head to [Hashing](concepts/hashing.md) to learn how Git creates
-fingerprints for your files.
+This project is part of the [From scratch in Python](https://robcox2910.github.io/) series.

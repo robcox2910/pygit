@@ -37,7 +37,7 @@ class TestBuildTree:
         assert hash_forward == hash_reverse
 
     def test_parse_tree_round_trips(self) -> None:
-        """Serialize and deserialize a tree without data loss."""
+        """Serialise and deserialise a tree without data loss."""
         entries = [
             TreeEntry(name="file.txt", entry_type=BLOB_TYPE, hash=HASH_A),
             TreeEntry(name="dir", entry_type="tree", hash=HASH_C),

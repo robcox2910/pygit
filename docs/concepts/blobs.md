@@ -1,3 +1,8 @@
+---
+title: "Blobs: storing file contents"
+description: "How Git stores the content of each file once as a blob, named by its fingerprint, separate from the file's name."
+---
+
 # Blobs
 
 ## Photos of Pages
@@ -53,7 +58,7 @@ raises an `ObjectNotFoundError`.
 - The same content always produces the same blob hash.
 - Reading a non-existent hash raises an error.
 
-## Next Up
+## What's Next
 
 A blob is one file. But a project has many files in many folders.
 Head to [Trees](trees.md) to learn how Git snapshots an entire

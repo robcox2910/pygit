@@ -67,10 +67,10 @@ def create_commit(
 
 
 def parse_commit(content: str) -> Commit:
-    """Deserialize a commit from its stored content.
+    """Deserialise a commit from its stored content.
 
     Args:
-        content: The JSON-serialized commit content.
+        content: The JSON-serialised commit content.
 
     Returns:
         A Commit object.

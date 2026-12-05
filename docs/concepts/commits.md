@@ -1,10 +1,15 @@
+---
+title: "Commits: diary entries for your project"
+description: "How a Git commit records a snapshot with a message, an author and a date, and points back to the commit before it."
+---
+
 # Commits
 
 ## Diary Entries
 
 Imagine keeping a diary about your project:
 
-> **March 22, 2026** -- Added Chapter 3 to the story. The book now
+> **22 March 2026** -- Added Chapter 3 to the story. The book now
 > has 3 chapters and 45 pages.
 
 Each diary entry records *when* something happened, *who* did it,
@@ -78,7 +83,7 @@ different hashes.
 - The first commit has no parent.
 - Each commit gets a unique hash.
 
-## Next Up
+## What's Next
 
 We have all the building blocks: blobs, trees, and commits. Now we
 need a place to keep them. Head to [Repository](repository.md).

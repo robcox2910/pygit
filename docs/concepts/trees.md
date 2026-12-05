@@ -1,8 +1,13 @@
+---
+title: "Trees: snapshots of folders"
+description: "How a Git tree lists the files and folders in a directory, like a table of contents, and how trees hold other trees."
+---
+
 # Trees
 
 ## The Table of Contents
 
-A blob is a photo of one page. But a book has many pages, organized
+A blob is a photo of one page. But a book has many pages, organised
 into chapters. The **table of contents** lists which pages are in
 which chapters.
 
@@ -58,7 +63,7 @@ print(restored[0].name)
 ```
 
 `build_tree` turns the list into text so it can be saved in a file.
-Turning data into text like this is called **serializing**, and
+Turning data into text like this is called **serialising**, and
 `parse_tree` does the reverse. PyGit writes the text as JSON, a common
 format for lists and labels. Real Git uses a more compact format, so a
 PyGit tree hash won't match Git's. Notice the entries come back sorted
@@ -71,7 +76,7 @@ by name, so the same files always give the same tree hash.
 - Trees can reference blobs and other trees.
 - The same set of entries always produces the same tree hash.
 
-## Next Up
+## What's Next
 
 We can snapshot a single file (blob) and a whole directory (tree).
 Now we need to record *when* and *why* that snapshot was taken.
