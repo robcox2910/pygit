@@ -11,7 +11,7 @@ A **hash** works the same way for data. Feed any content into a hash
 function and you get a unique fingerprint:
 
 ```
-"Hello, world!" → 943a702d06f34599aee1f8da8ef9f7296031d699
+"Hello, world!" → 5dd01c177f5d7d1be5346a5bc18a569a7410c2ef
 "Hello, world?" → a different fingerprint entirely
 ```
 
@@ -65,8 +65,8 @@ characters of the hash:
 
 ```
 .pygit/objects/
-├── 94/
-│   └── 3a702d06f34599aee1f8da8ef9f7296031d699  (the file)
+├── 5d/
+│   └── d01c177f5d7d1be5346a5bc18a569a7410c2ef  (the file)
 ├── a1/
 │   └── b2c3d4e5f6...
 ```

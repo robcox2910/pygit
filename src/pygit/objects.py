@@ -6,8 +6,8 @@ are stored in `.pygit/objects/` using the first two characters of
 the hash as a subdirectory name (to avoid one huge folder).
 
 Example:
-    Hash: 943a702d06f34599aee1f8da8ef9f7296031d699
-    Path: .pygit/objects/94/3a702d06f34599aee1f8da8ef9f7296031d699
+    Hash: 5dd01c177f5d7d1be5346a5bc18a569a7410c2ef
+    Path: .pygit/objects/5d/d01c177f5d7d1be5346a5bc18a569a7410c2ef
 
 Each object file holds a small label -- its type and size, like
 ``blob 13`` and a zero byte -- followed by the content, exactly as real
