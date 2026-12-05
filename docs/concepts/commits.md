@@ -47,19 +47,29 @@ the parent links backwards. That's what `pygit log` does.
 ```python
 from pygit.commit import create_commit, parse_commit
 
-# Create a commit pointing to a tree.
+# Create a commit pointing to a tree. (A made-up short tree hash
+# keeps the example easy to read.)
 commit_hash, commit_content = create_commit(
     tree_hash="abc123",
     parent_hash=None,
     message="Initial commit",
     author="Alice",
 )
+print(commit_content)
+# {"tree": "abc123", "parent": null, "author": "Alice", "timestamp": "2026-12-05T18:05:22.375135+00:00", "message": "Initial commit"}
 
-# Parse the commit back from its serialized form.
+# Read the commit back from that text.
 commit = parse_commit(commit_content)
-print(commit.message)  # "Initial commit"
-print(commit.author)   # "Alice"
+print(commit.message)  # Initial commit
+print(commit.author)   # Alice
 ```
+
+The commit is saved as JSON text, like a [tree](trees.md). `null` is
+JSON's word for "nothing": the first commit has no parent. The
+`timestamp` is the date and time the commit was made, in UTC (world
+time), so yours will be different. Because the time is part of the
+commit, two commits with the same message and files almost always get
+different hashes.
 
 ## What We Test
 

@@ -17,9 +17,8 @@ every file looked like at that moment. You can always go back.
 
 ## Why Git?
 
-Git is the version control system used by almost every programmer in
-the world. GitHub, where you probably found this project, is built on
-Git. Understanding how Git works inside is like understanding how a
+Git is the version control system most programmers use today. GitHub,
+where you probably found this project, is built on Git. Understanding how Git works inside is like understanding how a
 car engine works -- you don't need to know it to drive, but knowing it
 makes you a much better driver.
 
@@ -31,13 +30,14 @@ just a few building blocks:
 ### 1. Everything Gets a Fingerprint
 
 When Git stores a file, it doesn't use the filename. Instead, it
-calculates a **hash** -- a unique fingerprint based on the content.
+calculates a **hash** -- a fingerprint worked out from the content.
+It is a long string of digits and the letters a to f.
 Two files with the same content always get the same fingerprint, even
 if they have different names.
 
 ```
-"Hello, world!" → a0b1c2d3e4f5...  (always the same)
-"Hello, world?" → 9f8e7d6c5b4a...  (different content = different fingerprint)
+"Hello, world!" → 5dd01c177f5d...  (always the same)
+"Hello, world?" → cc95fab63cae...  (different content = different fingerprint)
 ```
 
 ### 2. Three Types of Objects
@@ -76,22 +76,29 @@ feature ──┘  (both point to the same commit... for now)
 
 ## Our Building Blocks
 
+Read these pages in this order. Each one builds on the one before.
+
 | Concept | Doc | What It Does |
 |---------|-----|--------------|
-| **Hashing** | [hashing.md](concepts/hashing.md) | Calculate fingerprints for content |
-| **Blobs** | [blobs.md](concepts/blobs.md) | Store file contents by fingerprint |
-| **Trees** | [trees.md](concepts/trees.md) | Snapshot a directory structure |
-| **Commits** | [commits.md](concepts/commits.md) | Record a moment in history |
-| **Repository** | [repository.md](concepts/repository.md) | The `.pygit` folder that holds it all |
-| **Staging** | [staging.md](concepts/staging.md) | Choose which changes to include |
-| **Diff** | [diff.md](concepts/diff.md) | Spot the differences between versions |
-| **Branches** | [branches.md](concepts/branches.md) | Parallel timelines for your project |
+| **Hashing** | [Hashing](concepts/hashing.md) | Calculate fingerprints for content |
+| **Blobs** | [Blobs](concepts/blobs.md) | Store file contents by fingerprint |
+| **Trees** | [Trees](concepts/trees.md) | Snapshot a directory structure |
+| **Commits** | [Commits](concepts/commits.md) | Record a moment in history |
+| **Repository** | [Repository](concepts/repository.md) | The `.pygit` folder that holds it all |
+| **Staging** | [Staging](concepts/staging.md) | Choose which changes to include |
+| **Diff** | [Diff](concepts/diff.md) | Spot the differences between versions |
+| **Branches** | [Branches](concepts/branches.md) | Parallel timelines for your project |
 
 ## Install
 
 ```bash
 pip install fromscratch-pygit
 ```
+
+You need Python 3.14 or newer installed first. `pip` is Python's tool for installing
+packages, and it comes with Python. Then try it from Python
+(`from pygit.repository import Repository`) or from the terminal with
+the `pygit` command (`pygit --help` lists what it can do).
 
 Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pygit).
 

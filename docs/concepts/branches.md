@@ -38,7 +38,10 @@ contains a commit hash. That's it!
 Creating a branch = writing a new file with the current commit hash.
 Switching branches = updating HEAD to point to a different branch.
 Deleting a branch = deleting the file. The commits themselves are
-untouched.
+untouched. (PyGit doesn't have a delete command yet.)
+
+The `main` file only appears after your first commit, because until
+then there's no commit for it to point at.
 
 ## HEAD: "You Are Here"
 
@@ -55,20 +58,28 @@ But the branch now points to a different commit.
 ## Branches in PyGit
 
 ```python
+from pathlib import Path
+
 from pygit.repository import Repository
 
-repo = Repository.init("/path/to/project")
-# ... add files and commit ...
+# A project with one commit, so main has something to point at.
+project = Path("my-project")
+project.mkdir()
+(project / "story.txt").write_text("Once upon a time\n")
 
-# Create a new branch.
+repo = Repository.init(project)
+repo.add("story.txt")
+repo.commit("Start story")
+
+# Create a new branch at the current commit.
 repo.create_branch("feature")
 
 # List all branches.
-print(repo.list_branches())  # ["feature", "main"]
+print(repo.list_branches())  # ['feature', 'main']
 
 # Switch to the new branch.
 repo.switch_branch("feature")
-print(repo.current_branch())  # "feature"
+print(repo.current_branch())  # feature
 ```
 
 > **Note:** `switch_branch` only moves `HEAD` to the new branch. It
@@ -109,7 +120,10 @@ allows `Feature` next to `feature` on Linux.
 
 ## What's Next?
 
-You've learned every concept behind Git! Blobs, trees, commits,
-the repository, staging, diffs, and branches. You've built a
-version control system from scratch -- the same tool that powers
-GitHub and every professional software team in the world.
+You've learned the core ideas behind Git: blobs, trees, commits,
+the repository, staging, diffs, and branches. Real Git adds more on
+top, like merging and sharing with other computers, but it is built
+from these same pieces.
+
+Want to see the testing side? [Property Testing](../property-testing.md)
+shows how PyGit checks its rules with lots of random inputs.

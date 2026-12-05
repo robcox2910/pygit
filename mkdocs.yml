@@ -51,14 +51,14 @@ markdown_extensions:
 nav:
   - Home: index.md
   - "Tutorial: Build Your Own": tutorial.md
-  - Blobs: concepts/blobs.md
-  - Branches: concepts/branches.md
-  - Commits: concepts/commits.md
-  - Diff: concepts/diff.md
   - Hashing: concepts/hashing.md
+  - Blobs: concepts/blobs.md
+  - Trees: concepts/trees.md
+  - Commits: concepts/commits.md
   - Repository: concepts/repository.md
   - Staging: concepts/staging.md
-  - Trees: concepts/trees.md
+  - Diff: concepts/diff.md
+  - Branches: concepts/branches.md
   - Property Testing: property-testing.md
   # series-nav:start
   - The series:

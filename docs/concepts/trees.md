@@ -41,17 +41,28 @@ root tree
 ```python
 from pygit.tree import TreeEntry, build_tree, parse_tree
 
-# Build a tree from file entries.
+# Build a tree from file entries. (Real hashes are 40 characters long;
+# short made-up ones keep the example easy to read.)
 entries = [
     TreeEntry(name="readme.txt", entry_type="blob", hash="abc123"),
     TreeEntry(name="main.py", entry_type="blob", hash="def456"),
 ]
 tree_hash, tree_content = build_tree(entries)
+print(tree_content)
+# [{"name": "main.py", "type": "blob", "hash": "def456"}, {"name": "readme.txt", "type": "blob", "hash": "abc123"}]
 
-# Parse the tree back from its serialized form.
+# Parse the tree back from that text.
 restored = parse_tree(tree_content)
-print(restored[0].name)  # "main.py" (sorted by name)
+print(restored[0].name)
+# main.py
 ```
+
+`build_tree` turns the list into text so it can be saved in a file.
+Turning data into text like this is called **serializing**, and
+`parse_tree` does the reverse. PyGit writes the text as JSON, a common
+format for lists and labels. Real Git uses a more compact format, so a
+PyGit tree hash won't match Git's. Notice the entries come back sorted
+by name, so the same files always give the same tree hash.
 
 ## What We Test
 

@@ -8,7 +8,8 @@ We use SHA-1 (like real Git) to produce 40-character hex strings.
 
 Before taking the fingerprint, Git sticks a little **label** on the
 front saying what kind of object it is and how big it is -- for a file
-saying ``hello``, the label is ``blob 6`` followed by a zero byte. We do
+saying ``hello`` and a new line (6 bytes), the label is ``blob 6``
+followed by a zero byte. We do
 exactly the same, which means:
 
 - a file and a tree can never get the same fingerprint by accident, even

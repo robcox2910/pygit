@@ -79,8 +79,8 @@ Line by line:
 - **The `assert`** is the rule itself: PyGit's fingerprint must equal
   Git's, character for character.
 
-Notice what the test *doesn't* say. It never says "the file `hello`
-has the fingerprint `ce0136...`". It doesn't need to know any answers.
+Notice what the test *doesn't* say. It never says "a file holding
+`hello` and a new line has the fingerprint `ce0136...`". It doesn't need to know any answers.
 It only needs a second, independent way of working them out.
 
 PyGit has five more properties:
@@ -242,8 +242,8 @@ damaged-file properties stay green: they never ask what the hash should
 be.
 
 The example tests all still pass. Only the property notices. The
-example that checks real Git's fingerprint uses a file saying `hello`,
-which is one byte per letter.
+example that checks real Git's fingerprint uses a file saying `hello`
+and a new line, which is one byte per character.
 
 Put the line back to `len(data)` and run the tests again. They pass.
 
