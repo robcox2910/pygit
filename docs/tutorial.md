@@ -20,7 +20,7 @@ Your tiny Git keeps everything in a hidden folder called `.tinygit`,
 inside whichever folder you run it from, the same way real Git uses
 `.git`. Make a new file called `tiny_git.py` and build it up as you go.
 
-## Step 1: Give every file a fingerprint
+## Step 1: Give Every File a Fingerprint
 
 Git files everything it stores under a fingerprint worked out from the
 content itself, using a hash function called SHA-1. The same content
@@ -68,7 +68,7 @@ af5626b4a114abcb82d63db7c8082c3c4756e51b
 Same fingerprint, character for character. Your tiny Git and real Git
 agree.
 
-## Step 2: Store each thing only once
+## Step 2: Store Each Thing Only Once
 
 Now save objects in the `.tinygit/objects` folder, using the fingerprint
 as the file name. Like real Git, the first two characters become a
@@ -112,7 +112,7 @@ Both calls hand back the same name, and there's only one file in
 saving it, to take up less space. Yours keeps them as plain files, so you
 can open them and have a look.
 
-## Step 3: Make a commit
+## Step 3: Make a Commit
 
 A commit is a snapshot of your files plus a note saying which commit
 came before it, called its parent. It takes three kinds of object:
@@ -156,7 +156,7 @@ commit. Yours leaves those out, which keeps it short and means your
 commit fingerprints come out the same every time you run it. It also means they won't match real
 Git's commit fingerprints, only its blob ones.
 
-## Step 4: Walk the history backwards
+## Step 4: Walk the History Backwards
 
 Each commit only knows its parent, and that's enough. Start at `HEAD`,
 print the commit, hop to its parent, and keep going until you reach the
@@ -186,7 +186,7 @@ the message. The log prints just the first 7 characters of each
 fingerprint, like `git log --oneline`, because that's nearly always
 enough to tell commits apart.
 
-## Step 5: Travel back in time
+## Step 5: Travel Back in Time
 
 The point of all this is getting old versions back. Read the commit,
 follow it to its tree, find the file's name in the tree, then follow
@@ -206,7 +206,7 @@ def file_at(commit_name, path):
 However many times you change the file afterwards, the old blob is still
 sitting in `.tinygit/objects`, untouched.
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a demo at the bottom that writes a poem
 in three commits, counts the objects, prints the log and then fetches the
@@ -323,7 +323,7 @@ the one-line poem, even though `poem.txt` on disk now has four lines.
 Run it again and you'll get exactly the same fingerprints, because
 nothing in a commit depends on the time.
 
-## Make it better
+## Make It Better
 
 Your tiny Git works, but real Git does a lot more. PyGit, the full
 project these docs describe, shows several of the next steps:
