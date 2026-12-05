@@ -345,3 +345,13 @@ project these docs describe, shows several of the next steps:
   explains why a blob and a tree can never get mixed up.
 
 Or install PyGit and compare it with yours: `pip install fromscratch-pygit`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyGit docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PySearch](https://robcox2910.github.io/pysearch/tutorial/): you'll build a search engine that cuts pages into words, files them in an index and puts the best match first.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
