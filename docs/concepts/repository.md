@@ -1,3 +1,8 @@
+---
+title: "Repository: the folder that holds it all"
+description: "What is inside the .pygit folder: objects, branch pointers, HEAD and the staging area, plus the pygit terminal command."
+---
+
 # Repository
 
 ## The Diary Itself
@@ -99,7 +104,7 @@ the text and a new line.
 - Objects are stored and retrieved correctly.
 - The repository tracks the current branch.
 
-## Next Up
+## What's Next
 
 Before committing, you need to choose *which* changes to include.
 Head to [Staging](staging.md).

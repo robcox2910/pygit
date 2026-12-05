@@ -1,3 +1,8 @@
+---
+title: "Staging: choosing what goes into a commit"
+description: "How the staging area, or index, works like a shopping cart so you choose exactly which changes go into the next commit."
+---
+
 # Staging
 
 ## The Shopping Cart
@@ -64,7 +69,7 @@ print(repo.status())
 - The staging area is cleared after a commit.
 - Adding the same file twice updates the entry.
 
-## Next Up
+## What's Next
 
 Once you've committed, you might want to see what changed between
 two versions. Head to [Diff](diff.md).

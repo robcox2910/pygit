@@ -1,18 +1,20 @@
 # PyGit
 
-**Build your own version control system from scratch!**
+Build your own version control system, a small Git, from scratch in Python.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
 
 PyGit is a simplified version of Git, written entirely in Python. It teaches
 you how version control really works under the hood -- hashing, blobs, trees,
 commits, branches, and diffs -- by building each piece yourself.
 
-## What is version control?
+## What Is Version Control?
 
 Imagine you are writing a story. Every time you finish a chapter, you save a
 copy so you can go back to it later. Version control does the same thing for
 code -- it remembers every change you make, who made it, and why.
 
-## Quick start
+## Quick Start
 
 ```python
 from pygit.repository import Repository
@@ -70,13 +72,13 @@ on the code itself, clone this repository and install
 uv sync --all-extras
 ```
 
-## Running tests
+## Running Tests
 
 ```bash
 uv run pytest
 ```
 
-## Project structure
+## Project Structure
 
 ```
 src/pygit/

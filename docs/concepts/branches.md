@@ -1,3 +1,8 @@
+---
+title: "Branches: parallel timelines"
+description: "How a Git branch is just a small file holding a commit's fingerprint, how HEAD says which branch you are on, and what makes a safe branch name."
+---
+
 # Branches
 
 ## Choose Your Own Adventure
@@ -25,7 +30,7 @@ branch doesn't see them until you merge.
 > great exercise to try yourself! For now you can create, list, and
 > switch branches.
 
-## What IS a Branch?
+## What Is a Branch?
 
 Here's the beautiful secret: a branch is just a **text file** that
 contains a commit hash. That's it!
@@ -118,7 +123,7 @@ allows `Feature` next to `feature` on Linux.
 - Unsafe names, a damaged HEAD, and names that differ only in capitals
   or accent spelling, are refused.
 
-## What's Next?
+## What's Next
 
 You've learned the core ideas behind Git: blobs, trees, commits,
 the repository, staging, diffs, and branches. Real Git adds more on
@@ -127,3 +132,5 @@ from these same pieces.
 
 Want to see the testing side? [Property Testing](../property-testing.md)
 shows how PyGit checks its rules with lots of random inputs.
+
+To look back over every page, return to the [home page](../index.md).

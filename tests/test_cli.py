@@ -69,7 +69,7 @@ def test_no_command_prints_help(capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_error_returns_exit_code_one(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Return exit code 1 and a message when a PyGit error occurs."""
-    # Adding a missing file in an initialized repo raises RepositoryError.
+    # Adding a missing file in an initialised repo raises RepositoryError.
     main(["-C", str(tmp_path), "init"])
     exit_code = main(["-C", str(tmp_path), "add", "does_not_exist.txt"])
     assert exit_code == 1
