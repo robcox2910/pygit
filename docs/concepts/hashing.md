@@ -28,15 +28,20 @@ same hash and Git stores the content only once. Efficient!
 
 ## SHA-1: Git's Hash Function
 
-Git uses **SHA-1**, which produces a 40-character hexadecimal string.
+Git uses **SHA-1** (short for Secure Hash Algorithm 1), which produces a
+40-character hexadecimal string. Hexadecimal means counting in sixteens,
+so each character is a digit from 0 to 9 or a letter from a to f.
 Our PyGit uses the same algorithm:
 
 ```python
 from pygit.hashing import hash_object
 
-hash_object("blob", b"Hello, world!")
-# "5dd01c177f5d7d1be5346a5bc18a569a7410c2ef"
+print(hash_object("blob", b"Hello, world!"))
+# 5dd01c177f5d7d1be5346a5bc18a569a7410c2ef
 ```
+
+The `b` in front of the text makes it **bytes**: the raw numbers a
+computer stores, which is what a hash function reads.
 
 The same input always produces the same output. Different inputs
 (almost) always produce different outputs.

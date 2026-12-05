@@ -29,23 +29,38 @@ clean and meaningful.
 ## Staging in PyGit
 
 ```python
+from pathlib import Path
+
 from pygit.repository import Repository
 
-repo = Repository.init("/path/to/project")
+# A project with two files. We only want to commit one of them.
+project = Path("my-project")
+project.mkdir()
+(project / "readme.txt").write_text("My project\n")
+(project / "notes.txt").write_text("Secret ideas\n")
 
-# Stage files for the next commit.
+repo = Repository.init(project)
+
+# Stage one file for the next commit.
 repo.add("readme.txt")
-repo.add("src/main.py")
 
-# Check what's staged.
-staged = repo.status()
-print(staged)  # {"readme.txt": "abc123...", "src/main.py": "def456..."}
+# Check what's staged: each file name with the hash of its blob.
+print(repo.status())
+# {'readme.txt': '74e5e69c997c41f929bd6347da7f39ce9d81174b'}
+
+# Commit, and the cart is empty again.
+repo.commit("Add readme")
+print(repo.status())
+# {}
 ```
+
+`notes.txt` was never added, so it isn't in the commit.
 
 ## What We Test
 
 - Adding a file puts it in the staging area.
-- Only staged files are included in a commit.
+- A commit keeps every file from the commit before it, plus the staged
+  changes (a commit is a full snapshot).
 - The staging area is cleared after a commit.
 - Adding the same file twice updates the entry.
 

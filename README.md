@@ -62,6 +62,10 @@ for entry in repo.log():
 
 ## Installation
 
+To use PyGit, `pip install fromscratch-pygit` (see Install below). To work
+on the code itself, clone this repository and install
+[uv](https://docs.astral.sh/uv/getting-started/installation/), then run:
+
 ```bash
 uv sync --all-extras
 ```
@@ -83,6 +87,7 @@ src/pygit/
     commit.py        -- History entries
     diff.py          -- Line-by-line comparison
     repository.py    -- Ties everything together
+    cli.py           -- The `pygit` terminal command
     errors.py        -- Custom exceptions
 ```
 

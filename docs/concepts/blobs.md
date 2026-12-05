@@ -28,16 +28,23 @@ readme-backup.txt → blob abc123  ──→ (same blob!)
 ```python
 from pygit.objects import ObjectStore
 
-store = ObjectStore(".pygit/objects")
+# The folder is created for you if it doesn't exist yet.
+store = ObjectStore("demo-objects")
 
 # Store an object (returns the hash).
 blob_hash = store.write_object("blob", b"Hello, world!")
-# "5dd01c177f5d7d1be5346a5bc18a569a7410c2ef"
+print(blob_hash)
+# 5dd01c177f5d7d1be5346a5bc18a569a7410c2ef
 
-# Read it back.
+# Read it back. Say what kind of object you expect.
 content = store.read_object(blob_hash, "blob")
-# b"Hello, world!"
+print(content)
+# b'Hello, world!'
 ```
+
+Asking for the wrong kind, like `store.read_object(blob_hash, "tree")`,
+raises an `ObjectTypeError`. Asking for a hash that was never stored
+raises an `ObjectNotFoundError`.
 
 ## What We Test
 

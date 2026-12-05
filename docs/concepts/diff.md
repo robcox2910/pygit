@@ -26,12 +26,23 @@ Lines starting with `-` were removed. Lines starting with `+` were
 added. Unchanged lines get a two-space (`  `) prefix, so every line
 lines up neatly.
 
+A changed line shows up as the old line removed and the new line added.
+That's why `World` appears twice above.
+
+PyGit's diff is deliberately simple. It walks down both texts once,
+from top to bottom. Real diff tools use cleverer methods that look for the
+smallest set of changes, so on big files they can give a neater answer.
+
 ## Why Diffs Matter
 
-Diffs tell you:
+In real Git, diffs tell you:
+
 - **What changed** between two versions of a file
 - **What's staged** -- differences between working directory and index
 - **What a commit did** -- differences between a commit and its parent
+
+PyGit's diff does the first one: you give it two pieces of text and it
+compares them. Hooking it up to staging and commits is a good exercise.
 
 ## Diff in PyGit
 
